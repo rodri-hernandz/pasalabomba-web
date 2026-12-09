@@ -1,43 +1,517 @@
-<!doctype html>
-<html lang="es-MX">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>¡Pásala Bomba! · Soporte</title>
-<meta name="description" content="¡Pásala Bomba!, juego de fiesta mexicano para dos equipos. Soporte y contacto.">
+<title>¡Pásala Bomba! para iPhone</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="El juego de fiesta mexicano: describe la palabra sin decirla y pasa el celular antes de que te truene la bomba. Gratis para iPhone y iPad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;600;700;800&display=swap">
 <style>
-  body { font: 18px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; color: #FFF6E6; background: #141D55; }
-  main { max-width: 42rem; margin: 0 auto; padding: 4rem 1.25rem; }
-  h1 { font-size: 2.6rem; line-height: 1.1; margin: 0 0 .5rem; }
-  h1 span { color: #FFA51F; }
-  h2 { font-size: 1.2rem; margin-top: 2.5rem; color: #FFA51F; }
-  a { color: #FFA51F; }
-  p.sub { font-size: 1.15rem; color: #b9c0f0; margin-top: 0; }
-  footer { margin-top: 3rem; font-size: .95rem; color: #b9c0f0; }
+/* Layout: la mesa de juego. Hero con el logo a la izquierda y un iPhone acostado con un turno jugable a la derecha;
+   después, los pasos como cartas de lotería numeradas, las categorías como fichas y el cierre como la ficha de pase.
+   Tokens: design system «¡Pásala Bomba!» (https://claude.ai/artifact/YJK1fuuxSwNAzFcVuUgxdf). Un solo look oscuro, a propósito. */
+:root{
+  --table:#141d55; --table-2:#1e2a72; --table-3:#2a3786;
+  --paper:#fff6e6; --ink:#17131f;
+  --marigold:#ffa51f; --marigold-deep:#b86e00;
+  --rosa:#f2187f; --jade:#12a27e; --sky:#2db4da;
+  --muted:#aeb6e6; --line:#ffffff24; --shade:rgba(5,8,30,.45);
+  --font-display:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;
+  --font-body:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--table);color:var(--paper);font-family:var(--font-body);font-size:17px;line-height:1.5;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--marigold);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.label{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{font-family:var(--font-display);font-weight:800;margin:0;text-wrap:balance;font-variation-settings:"opsz" 96}
+
+/* ---------- papel picado ---------- */
+.picado{height:30px;border-radius:0;
+  background:repeating-linear-gradient(90deg,var(--rosa) 0 60px,var(--marigold) 60px 120px,var(--jade) 120px 180px,var(--sky) 180px 240px);
+  -webkit-mask:radial-gradient(circle 7px at 50% 100%,transparent 96%,#000) 0 0/20px 100%,radial-gradient(circle 3px,transparent 96%,#000) 0 4px/20px 13px;
+  -webkit-mask-composite:source-in;mask-composite:intersect;
+  mask:radial-gradient(circle 7px at 50% 100%,transparent 96%,#000) 0 0/20px 100%,radial-gradient(circle 3px,transparent 96%,#000) 0 4px/20px 13px}
+
+/* ---------- top ---------- */
+.top{background:var(--table);background-image:radial-gradient(120% 90% at 10% -20%,var(--table-2),transparent 60%);
+  margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px}
+.wordmark{font-family:var(--font-display);font-weight:800;font-size:1.35rem;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.wordmark span{color:var(--marigold)}
+.wordmark img{width:34px;height:34px;border-radius:9px;border:2px solid var(--ink)}
+.nav-cta{font-weight:700;font-size:.95rem;text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;white-space:nowrap}
+.nav-cta:hover{background:var(--table-2)}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:center;padding-block:clamp(20px,4vw,48px) clamp(48px,7vw,88px)}
+.hero-copy{display:flex;flex-direction:column;gap:22px;min-width:0}
+.logo{font-size:clamp(3.6rem,10vw,7.4rem);line-height:.84;letter-spacing:-.04em;text-shadow:6px 6px 0 var(--shade)}
+.logo span{color:var(--marigold);display:inline-block;transform:rotate(-3deg);transform-origin:left center}
+.lead{margin:0;color:var(--muted);font-size:clamp(1.05rem,1.8vw,1.22rem);max-width:40ch;text-wrap:pretty}
+.lead b{color:var(--paper);font-weight:600}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px}
+.store{display:inline-flex;align-items:center;gap:14px;background:var(--marigold);color:var(--ink);text-decoration:none;border-radius:16px;
+  padding:12px 22px 12px 16px;box-shadow:0 5px 0 var(--marigold-deep);transition:transform .08s,box-shadow .08s}
+.store:active{transform:translateY(3px);box-shadow:0 2px 0 var(--marigold-deep)}
+.store svg{width:30px;height:30px;flex:none}
+.store-text{display:flex;flex-direction:column;line-height:1.05}
+.store-text small{font-weight:700;font-size:.78rem;letter-spacing:.02em}
+.store-text b{font-family:var(--font-display);font-weight:800;font-size:1.35rem;letter-spacing:-.01em}
+.cta-meta{margin:0;color:var(--muted);font-size:.9rem;font-weight:600}
+.soon{margin:0;background:var(--table-2);border-radius:14px;padding:10px 14px;font-weight:600;font-size:.95rem;max-width:44ch}
+.soon b{color:var(--marigold)}
+
+/* ---------- teléfono con turno jugable ---------- */
+.stage{position:relative;min-width:0;display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.phone{position:relative;aspect-ratio:2.16/1;width:100%;max-width:100%;background:var(--ink);border-radius:clamp(22px,4.6vw,46px);padding:clamp(7px,1.3vw,13px);
+  box-shadow:10px 10px 0 var(--shade);transform:rotate(-2deg);container-type:inline-size}
+.phone::after{content:"";position:absolute;left:clamp(10px,1.8vw,18px);top:50%;width:clamp(5px,.8vw,8px);height:22%;transform:translateY(-50%);background:#000;border-radius:8px;opacity:.9}
+.screen{position:relative;height:100%;border-radius:clamp(16px,3.4vw,34px);overflow:hidden;background:var(--table);
+  background-image:radial-gradient(120% 90% at 10% -20%,var(--table-2),transparent 60%);
+  display:grid;grid-template-columns:19% minmax(0,1fr) 23%;grid-template-rows:auto minmax(0,1fr);gap:2.2cqw 2.4cqw;padding:2.6cqw 4cqw 3cqw 6cqw}
+.screen.shake{animation:shake .45s}
+.turn-top{grid-column:1/-1;display:flex;align-items:center;gap:2cqw}
+.team-pill{background:var(--table-3);font-weight:700;border-radius:999px;padding:.6cqw 2.2cqw;font-size:2.3cqw;white-space:nowrap;border-left:1cqw solid var(--team,var(--rosa))}
+.mini-bomb{margin-left:auto;width:6.4cqw;height:6.4cqw;display:grid;place-items:center}
+.mini-bomb svg{width:100%;height:100%;overflow:visible}
+.mini-bomb.beat svg{animation:beat .16s ease-out}
+.act{border-radius:2.6cqw;font-family:var(--font-display);font-weight:800;font-size:2.7cqw;line-height:1.05;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4cqw;text-align:center;padding:1cqw}
+.act small{font-family:var(--font-body);font-weight:600;font-size:1.6cqw;opacity:.85}
+.act:active{transform:scale(.97)}
+.act-pass{background:var(--table-3)}
+.act-ok{background:var(--jade);font-size:3.3cqw}
+.card{min-width:0;background:var(--paper);color:var(--ink);border:.5cqw solid var(--ink);border-radius:3cqw;box-shadow:1.2cqw 1.2cqw 0 var(--shade);
+  display:flex;flex-direction:column;justify-content:space-between;padding:2.2cqw 2.6cqw;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:1cqw;border:.25cqw solid var(--ink);border-radius:2cqw;opacity:.25;pointer-events:none}
+.card-cat{align-self:flex-start;background:var(--ink);color:var(--paper);font-size:1.5cqw;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:.6cqw 1.4cqw;border-radius:1cqw}
+.card-word{font-family:var(--font-display);font-weight:800;font-size:6.4cqw;line-height:1;letter-spacing:-.02em;text-align:center;margin:0;text-wrap:balance;overflow-wrap:anywhere;font-variation-settings:"opsz" 96}
+.card-word.long{font-size:5cqw}
+.card-foot{text-align:center;font-size:1.5cqw;font-weight:600;opacity:.6}
+.card.in{animation:dealin .22s ease-out}
+.toast{position:absolute;left:50%;bottom:4cqw;transform:translateX(-50%);background:var(--ink);color:var(--paper);font-weight:700;font-size:2cqw;
+  padding:1cqw 2.4cqw;border-radius:999px;white-space:nowrap;opacity:0;pointer-events:none}
+.toast.go{animation:toast 1.1s ease-out}
+.boom{position:absolute;inset:0;background:var(--table);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4cqw;text-align:center;z-index:3}
+.boom h3{font-size:11cqw;line-height:.9;color:var(--marigold);letter-spacing:-.02em}
+.boom p{margin:0;font-weight:600;font-size:2.6cqw}
+.boom button{background:var(--marigold);color:var(--ink);font-family:var(--font-display);font-weight:800;font-size:2.6cqw;border-radius:2cqw;padding:1.4cqw 3.4cqw;box-shadow:0 .7cqw 0 var(--marigold-deep);margin-top:1cqw}
+.flash{position:absolute;inset:0;background:var(--marigold);opacity:0;pointer-events:none;z-index:4}
+.flash.go{animation:flash .7s ease-out}
+.stage-note{margin:0;text-align:center;color:var(--muted);font-size:.9rem;font-weight:600}
+.stage-note b{color:var(--paper)}
+
+/* ---------- secciones ---------- */
+section{padding-block:clamp(56px,8vw,104px)}
+.sec-head{display:flex;flex-direction:column;gap:12px;margin-bottom:clamp(28px,4vw,44px);max-width:640px}
+.sec-head h2{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1;letter-spacing:-.02em}
+.sec-head p{margin:0;color:var(--muted);font-size:1.08rem;text-wrap:pretty}
+.band{background:var(--table-2)}
+
+/* pasos: cartas de lotería numeradas */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,32px);list-style:none;margin:0;padding:0}
+.lcard{background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:22px;box-shadow:8px 8px 0 var(--shade);padding:18px 20px 20px;
+  position:relative;display:flex;flex-direction:column;gap:12px;min-width:0}
+.lcard::before{content:"";position:absolute;inset:7px;border:1.5px solid var(--ink);border-radius:15px;opacity:.25;pointer-events:none}
+.lcard:nth-child(2){transform:rotate(1.2deg)}
+.lcard:nth-child(3){transform:rotate(-1deg)}
+.lnum{font-family:var(--font-display);font-weight:800;font-size:1.1rem;font-variant-numeric:tabular-nums;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center}
+.lart{height:120px;display:grid;place-items:center;border-radius:14px;background:var(--team-bg,var(--marigold))}
+.lart svg{height:96px;width:auto;overflow:visible}
+.lcard h3{font-size:1.7rem;line-height:1;letter-spacing:-.01em}
+.lcard p{margin:0;font-weight:600;font-size:.98rem;text-wrap:pretty}
+.lname{border-top:1.5px solid rgba(23,19,31,.25);padding-top:10px;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-align:center}
+
+/* categorías */
+.cats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(28px,5vw,64px);align-items:start}
+.big-num{font-family:var(--font-display);font-weight:800;font-size:clamp(4.4rem,11vw,8rem);line-height:.85;letter-spacing:-.04em;color:var(--marigold);font-variant-numeric:tabular-nums;margin:0}
+.big-num + p{margin:10px 0 0;font-size:1.15rem;font-weight:600}
+.facts{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.facts li{background:var(--table);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column}
+.facts b{font-family:var(--font-display);font-weight:800;font-size:1.5rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.facts span{color:var(--muted);font-size:.88rem;font-weight:600}
+.chip-group{display:flex;flex-direction:column;gap:10px}
+.chip-group + .chip-group{margin-top:26px}
+.chip-head{display:flex;align-items:baseline;gap:10px}
+.chip-head .count{margin-left:auto;color:var(--marigold);font-weight:600;font-variant-numeric:tabular-nums;font-size:.9rem;text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:7px 12px;border-radius:999px;border:1.5px solid var(--line);color:var(--muted);font-weight:600;font-size:.9rem;display:inline-flex;gap:7px;align-items:center}
+.chip small{font-variant-numeric:tabular-nums;opacity:.75;font-size:.76rem}
+.chip.on{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.chip svg{width:10px;height:12px;fill:currentColor;flex:none}
+
+/* precio */
+.price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,32px);align-items:stretch}
+.plan{border-radius:22px;padding:clamp(22px,3vw,32px);display:flex;flex-direction:column;gap:14px;min-width:0}
+.plan-free{background:var(--table-2)}
+.plan-full{background:var(--paper);color:var(--ink);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--shade)}
+.plan h3{font-size:clamp(1.8rem,3.4vw,2.4rem);line-height:1}
+.plan .amount{font-family:var(--font-display);font-weight:800;font-size:clamp(2.6rem,5vw,3.4rem);line-height:1;font-variant-numeric:tabular-nums}
+.plan .amount small{font-family:var(--font-body);font-weight:700;font-size:.95rem;margin-left:6px}
+.plan-free .amount{color:var(--marigold)}
+.plan ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-weight:600}
+.plan-free li::marker{color:var(--marigold)}
+.plan-full li::marker{color:var(--rosa)}
+.plan-full .label{color:rgba(23,19,31,.7)}
+.plan-note{margin:auto 0 0;font-size:.88rem;font-weight:600;opacity:.75}
+
+/* sin letras chiquitas */
+.promises{list-style:none;margin:clamp(28px,4vw,44px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.promises li{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.promises b{font-weight:700}
+.promises span{color:var(--muted);font-size:.9rem}
+
+/* cierre */
+.final{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(24px,5vw,56px);align-items:center}
+.handoff{background:var(--marigold);color:var(--ink);border:3px solid var(--ink);border-radius:22px;padding:clamp(22px,4vw,40px);box-shadow:8px 8px 0 var(--shade);display:flex;flex-direction:column;gap:14px;min-width:0}
+.handoff small{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.75rem;opacity:.85}
+.handoff h2{font-size:clamp(2.6rem,6vw,4.4rem);line-height:.95;letter-spacing:-.02em}
+.handoff p{margin:0;font-weight:600;max-width:46ch;font-size:1.05rem}
+.handoff .store{background:var(--ink);color:var(--paper);box-shadow:0 5px 0 rgba(23,19,31,.45);align-self:flex-start}
+.handoff .store:active{box-shadow:0 2px 0 rgba(23,19,31,.45)}
+.final-art{display:grid;place-items:center}
+.final-art svg{width:min(100%,300px);height:auto;overflow:visible}
+
+footer{border-top:1.5px solid var(--line);padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}
+.foot{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center;color:var(--muted);font-size:.9rem;font-weight:600}
+.foot b{color:var(--paper);font-family:var(--font-display);font-weight:800}
+.foot b span{color:var(--marigold)}
+
+/* bomba grande */
+.bomb .glow{opacity:.22;transform-origin:100px 130px;animation:glow 1.6s ease-in-out infinite}
+.bomb .body{transform-origin:100px 190px;animation:wobble 1.1s ease-in-out infinite}
+.bomb .spark{animation:sparkle .22s steps(2) infinite alternate}
+.bomb .q{font-family:var(--font-display);font-weight:800;font-size:52px;fill:var(--marigold)}
+.bomb .tt{font-family:var(--font-display);font-weight:800;font-size:26px;fill:var(--paper);opacity:0}
+.bomb .tt-1{animation:tt 1.1s infinite}
+.bomb .tt-2{animation:tt 1.1s infinite .55s}
+
+@keyframes wobble{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes glow{50%{transform:scale(1.12);opacity:.34}}
+@keyframes sparkle{from{transform:translate(196px,54px) scale(.8) rotate(0)}to{transform:translate(196px,54px) scale(1.15) rotate(25deg)}}
+@keyframes tt{0%{opacity:0;transform:translateY(6px)}20%{opacity:.9}50%,100%{opacity:0;transform:translateY(-8px)}}
+@keyframes dealin{from{transform:translateY(12px) rotate(-1.2deg);opacity:.2}to{transform:none;opacity:1}}
+@keyframes beat{40%{transform:scale(1.18)}}
+@keyframes flash{0%{opacity:.95}100%{opacity:0}}
+@keyframes shake{20%{transform:translateX(-10px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(3px)}}
+@keyframes toast{0%{opacity:0;transform:translate(-60%,0)}15%{opacity:1;transform:translate(-50%,0)}75%{opacity:1;transform:translate(-40%,0)}100%{opacity:0;transform:translate(-30%,0)}}
+
+@media (max-width:900px){
+  .hero,.cats,.final{grid-template-columns:minmax(0,1fr)}
+  .promises{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .final-art{display:none}
+}
+@media (max-width:720px){
+  .steps,.price{grid-template-columns:minmax(0,1fr)}
+  .lcard:nth-child(n){transform:none}
+  .phone{transform:none}
+}
+@media (max-width:440px){
+  .promises,.facts{grid-template-columns:minmax(0,1fr)}
+  .nav-cta{display:none}
+  .store{width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
-</head>
-<body>
-<main>
-<h1>¡Pásala <span>Bomba!</span></h1>
-<p class="sub">Juego de fiesta mexicano para dos equipos: describe la palabra antes de que truene la bomba.</p>
-<p>Próximamente en el App Store, para iPhone y iPad.</p>
 
-<h2>Soporte</h2>
-<p>¿Algo no funciona o tienes una duda? Escríbenos a <a href="mailto:hello@pasalabomba.com">hello@pasalabomba.com</a> y te respondemos lo antes posible.</p>
+<div class="top">
+  <div class="picado" aria-hidden="true"></div>
+  <div class="wrap">
+    <nav class="nav" aria-label="Principal">
+      <a class="wordmark" href="#inicio">¡Pásala <span>Bomba!</span></a>
+      <a class="nav-cta store-link" href="#descargar">Descargar gratis</a>
+    </nav>
 
-<h2>Preguntas frecuentes</h2>
-<p><strong>¿Cómo recupero mi compra en otro celular?</strong><br>
-Abre la pantalla de compra de la app y toca "Restaurar compra", con el mismo Apple ID con el que compraste.</p>
-<p><strong>Tengo un código de regalo.</strong><br>
-En la pantalla de compra toca "Tengo un código" y escríbelo.</p>
-<p><strong>¿Se comparte con mi familia?</strong><br>
-Sí, la compra se comparte gratis con tu grupo de En Familia de Apple.</p>
-<p><strong>¿Necesito internet para jugar?</strong><br>
-No. El juego funciona sin conexión.</p>
+    <div class="hero" id="inicio">
+      <div class="hero-copy">
+        <h1 class="logo">¡Pásala<br><span>Bomba!</span></h1>
+        <p class="lead">El juego de fiesta para dos equipos. <b>Describe la palabra sin decirla, que te la adivinen y pasa el celular</b> antes de que te truene en las manos.</p>
+        <div class="cta-row">
+          <a class="store store-link" href="#descargar" id="cta-hero">
+            <svg viewBox="0 0 30 30" aria-hidden="true"><rect x="7" y="2" width="16" height="26" rx="4" fill="var(--ink)"/><rect x="9.5" y="5" width="11" height="17" rx="1.5" fill="var(--marigold)"/><circle cx="15" cy="25" r="1.4" fill="var(--marigold)"/><path d="M15 8v8m-3.2-3 3.2 3.2 3.2-3.2" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="store-text"><small>Descárgala en el</small><b>App Store</b></span>
+          </a>
+          <p class="cta-meta">Gratis · iPhone y iPad · Funciona sin internet</p>
+        </div>
+        <p class="soon" id="soon-hero" hidden></p>
+      </div>
+
+      <div class="stage">
+        <div class="phone" aria-label="Prueba un turno del juego">
+          <div class="screen" id="screen">
+            <div class="turn-top">
+              <span class="team-pill" id="team">Los Ajolotes</span>
+              <span class="mini-bomb" id="mini-bomb" aria-hidden="true">
+                <svg viewBox="0 0 40 40"><path d="M25 9q4-6 9-3" fill="none" stroke="var(--paper)" stroke-width="2" stroke-linecap="round"/><rect x="20" y="8" width="7" height="6" rx="1.5" transform="rotate(40 23.5 11)" fill="var(--paper)"/><circle cx="17" cy="24" r="13" fill="var(--ink)" stroke="var(--paper)" stroke-width="2"/><circle cx="34.5" cy="6" r="3.2" fill="var(--marigold)"/></svg>
+              </span>
+            </div>
+            <button class="act act-pass" id="btn-pass" type="button">Pasar<small>otra palabra</small></button>
+            <article class="card" id="card" aria-live="polite">
+              <span class="card-cat" id="card-cat">Animales</span>
+              <p class="card-word" id="card-word">Ajolote</p>
+              <span class="card-foot">Sin decir la palabra ni partes de ella</span>
+            </article>
+            <button class="act act-ok" id="btn-ok" type="button">¡Adivinaron!<small>Pásalo →</small></button>
+            <div class="toast" id="toast" aria-hidden="true">Pásalo a la derecha →</div>
+            <div class="boom" id="boom" hidden>
+              <h3>¡BOOM!</h3>
+              <p id="boom-text">Le explotó a Los Ajolotes</p>
+              <button type="button" id="btn-again">Otra ronda</button>
+            </div>
+            <div class="flash" id="flash"></div>
+          </div>
+        </div>
+        <p class="stage-note">Pruébalo: toca <b>¡Adivinaron!</b> o <b>Pasar</b>. La bomba explota cuando quiere.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="band" aria-labelledby="como">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label">Cómo se juega</span>
+      <h2 id="como">Tres reglas y una bomba</h2>
+      <p>Siéntense alternados, uno de cada equipo. Nadie sabe cuánto dura la mecha: puede tronar a los 30 segundos o aguantar más de un minuto.</p>
+    </div>
+    <ol class="steps">
+      <li class="lcard" style="--team-bg:var(--marigold)">
+        <span class="lnum" aria-hidden="true">1</span>
+        <div class="lart" aria-hidden="true">
+          <svg viewBox="0 0 120 96"><rect x="22" y="10" width="76" height="76" rx="12" fill="var(--paper)" stroke="var(--ink)" stroke-width="4"/><rect x="32" y="22" width="30" height="8" rx="3" fill="var(--ink)"/><rect x="34" y="44" width="52" height="12" rx="4" fill="var(--ink)"/><rect x="42" y="64" width="36" height="5" rx="2.5" fill="var(--ink)" opacity=".4"/></svg>
+        </div>
+        <h3>Describe</h3>
+        <p>Te sale una palabra. Explícala sin decirla ni una parte de ella: nada de «rima con», deletrear ni mímica.</p>
+        <span class="lname">La carta</span>
+      </li>
+      <li class="lcard" style="--team-bg:var(--jade)">
+        <span class="lnum" aria-hidden="true">2</span>
+        <div class="lart" aria-hidden="true">
+          <svg viewBox="0 0 120 96"><path d="M20 22h52a10 10 0 0 1 10 10v20a10 10 0 0 1-10 10H44l-14 12V62h-10a10 10 0 0 1-10-10V32a10 10 0 0 1 10-10z" fill="var(--paper)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/><text x="46" y="52" text-anchor="middle" font-family="Bricolage Grotesque, Arial Black, sans-serif" font-weight="800" font-size="26" fill="var(--ink)">¡Eso!</text><circle cx="98" cy="30" r="10" fill="var(--marigold)" stroke="var(--ink)" stroke-width="4"/></svg>
+        </div>
+        <h3>Que te adivinen</h3>
+        <p>Tu equipo grita la respuesta y tocas <b>¡Adivinaron!</b>. Si no te late la palabra, pasa las veces que quieras, pero te quedas con el celular.</p>
+        <span class="lname">El grito</span>
+      </li>
+      <li class="lcard" style="--team-bg:var(--rosa)">
+        <span class="lnum" aria-hidden="true">3</span>
+        <div class="lart" aria-hidden="true">
+          <svg viewBox="0 0 120 96"><path d="M56 30q4-14 18-12" fill="none" stroke="var(--paper)" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 8"/><circle cx="48" cy="56" r="26" fill="var(--ink)" stroke="var(--paper)" stroke-width="4"/><circle cx="40" cy="48" r="6" fill="var(--paper)" opacity=".3"/><path d="M84 52h24m-8-8 8 8-8 8" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="78" cy="18" r="6" fill="var(--marigold)" stroke="var(--ink)" stroke-width="3"/></svg>
+        </div>
+        <h3>¡Pásala!</h3>
+        <p>Cuando te adivinan, das el celular a tu derecha, al otro equipo. El equipo que lo tenga cuando explote pierde la ronda.</p>
+        <span class="lname">La bomba</span>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section aria-labelledby="palabras">
+  <div class="wrap cats">
+    <div>
+      <span class="label">El mazo</span>
+      <p class="big-num" id="palabras">8,218</p>
+      <p>palabras en español de México, de «Molcajete» a «Te la rifaste».</p>
+      <ul class="facts">
+        <li><b>34</b><span>categorías</span></li>
+        <li><b>3</b><span>niveles: Fácil, Normal y Difícil</span></li>
+        <li><b>2</b><span>equipos con nombre propio</span></li>
+        <li><b>0</b><span>palabras repetidas hasta agotar el mazo</span></li>
+      </ul>
+    </div>
+    <div>
+      <div class="chip-group">
+        <div class="chip-head"><span class="label">Gratis desde el primer día</span><span class="count">8 categorías · 2,047 palabras</span></div>
+        <div class="chips">
+          <span class="chip on">Objetos <small>308</small></span>
+          <span class="chip on">Películas <small>322</small></span>
+          <span class="chip on">Personajes <small>304</small></span>
+          <span class="chip on">Comida y bebida <small>246</small></span>
+          <span class="chip on">Expresiones mexicanas <small>195</small></span>
+          <span class="chip on">Acciones <small>218</small></span>
+          <span class="chip on">Animales <small>207</small></span>
+          <span class="chip on">Profesiones <small>247</small></span>
+        </div>
+      </div>
+      <div class="chip-group">
+        <div class="chip-head"><span class="label">Con Desbloquear todo</span><span class="count">26 categorías más</span></div>
+        <div class="chips" id="locked-chips"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="precio">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label">Precio</span>
+      <h2 id="precio">Juega gratis. Paga una vez si quieres todo.</h2>
+      <p>Nada de suscripciones semanales ni anuncios entre ronda y ronda.</p>
+    </div>
+    <div class="price">
+      <div class="plan plan-free">
+        <span class="label">Para empezar</span>
+        <h3>Gratis</h3>
+        <p class="amount">MX$0</p>
+        <ul>
+          <li>8 categorías de uso diario, más de 2,000 palabras</li>
+          <li>Las 3 dificultades</li>
+          <li>Partidas ilimitadas, sin anuncios</li>
+        </ul>
+      </div>
+      <div class="plan plan-full">
+        <span class="label">Compra única</span>
+        <h3>Desbloquear todo</h3>
+        <p class="amount">MX$99<small>pago único</small></p>
+        <ul>
+          <li>Las 34 categorías y las 8,218 palabras</li>
+          <li>Nostalgia 90s y 2000s, Famosos, Fiestas, Bebidas y cocteles, Series y TV, Bandas y más</li>
+          <li>Las palabras y categorías que agreguemos después, sin costo extra</li>
+          <li>Se comparte gratis con tu familia (En Familia de Apple)</li>
+        </ul>
+        <p class="plan-note">Precio sugerido en México. Lo cobra Apple dentro de la app.</p>
+      </div>
+    </div>
+    <ul class="promises">
+      <li><b>Sin internet</b><span>Todo vive en el teléfono: juega en la playa o en el rancho.</span></li>
+      <li><b>Sin cuentas</b><span>Abres la app y juegas. No pedimos correo.</span></li>
+      <li><b>Sin anuncios</b><span>Ni en la versión gratis.</span></li>
+      <li><b>iPhone y iPad</b><span>En iPad se ve en grande para toda la mesa.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="descargar" aria-labelledby="final">
+  <div class="wrap final">
+    <div class="handoff">
+      <small>Siguiente ronda</small>
+      <h2 id="final">Pasen la bomba</h2>
+      <p>Descárgala gratis, junta a dos equipos y que empiece el tic-tac. Ideal para la posada, la carne asada o la sobremesa del domingo.</p>
+      <a class="store store-link" href="#descargar" id="cta-final">
+        <svg viewBox="0 0 30 30" aria-hidden="true"><rect x="7" y="2" width="16" height="26" rx="4" fill="var(--paper)"/><rect x="9.5" y="5" width="11" height="17" rx="1.5" fill="var(--ink)"/><circle cx="15" cy="25" r="1.4" fill="var(--ink)"/><path d="M15 8v8m-3.2-3 3.2 3.2 3.2-3.2" fill="none" stroke="var(--marigold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="store-text"><small>Descárgala en el</small><b>App Store</b></span>
+      </a>
+      <p class="soon" id="soon-final" hidden style="background:var(--ink);color:var(--paper)"></p>
+    </div>
+    <div class="final-art" aria-hidden="true">
+      <svg class="bomb" viewBox="0 0 220 220">
+        <circle class="glow" cx="100" cy="130" r="84" fill="var(--rosa)"/>
+        <g class="body">
+          <path d="M128 64 C150 26 186 30 196 54" fill="none" stroke="var(--paper)" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 12"/>
+          <rect x="112" y="54" width="34" height="26" rx="6" transform="rotate(38 129 67)" fill="var(--paper)" stroke="var(--ink)" stroke-width="4"/>
+          <circle cx="100" cy="130" r="64" fill="var(--ink)" stroke="var(--paper)" stroke-width="6"/>
+          <circle cx="76" cy="104" r="14" fill="var(--paper)" opacity=".28"/>
+          <circle cx="66" cy="126" r="5" fill="var(--paper)" opacity=".2"/>
+          <text x="100" y="146" text-anchor="middle" class="q">?</text>
+        </g>
+        <g class="spark" transform="translate(196 54)">
+          <path d="M0-20L5-6 20-8 9 2 16 16 1 8-10 18-7 4-20-3-6-6Z" fill="var(--marigold)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+          <circle r="5" fill="var(--paper)"/>
+        </g>
+        <text class="tt tt-1" x="22" y="58">tic</text>
+        <text class="tt tt-2" x="160" y="122">tac</text>
+      </svg>
+    </div>
+  </div>
+</section>
 
 <footer>
-<a href="privacidad.html">Política de privacidad</a>
+  <div class="wrap foot">
+    <b>¡Pásala <span>Bomba!</span></b>
+    <span>Hecho en México · La app no recopila datos · <a href="soporte.html">Soporte</a> · <a href="privacidad.html">Privacidad</a></span>
+  </div>
 </footer>
-</main>
-</body>
-</html>
+
+<script>
+/* Pon aquí el enlace de la app cuando Apple la publique, por ejemplo
+   "https://apps.apple.com/mx/app/pasala-bomba/id1234567890". Vacío = aviso de «muy pronto». */
+const APP_STORE_URL = "";
+
+(function storeLinks(){
+  const links = document.querySelectorAll(".store-link");
+  if (APP_STORE_URL) {
+    links.forEach(a => { a.href = APP_STORE_URL; a.target = "_blank"; a.rel = "noopener"; });
+    return;
+  }
+  const msg = "<b>Muy pronto en el App Store.</b> Estamos preparando el lanzamiento para iPhone y iPad.";
+  ["cta-hero","cta-final"].forEach(id => {
+    const a = document.getElementById(id);
+    a.addEventListener("click", e => {
+      e.preventDefault();
+      const note = document.getElementById(id === "cta-hero" ? "soon-hero" : "soon-final");
+      note.innerHTML = msg; note.hidden = false;
+    });
+  });
+})();
+
+const LOCKED = [["Series y TV",294],["Canciones",280],["Famosos",327],["Lugares",405],["Tradiciones",158],["Deportes y juegos",297],["Marcas y apps",306],["Refranes y frases",145],["Naturaleza y ciencia",216],["Cultura general",222],["Cultura pop e internet",188],["Historia",235],["Videojuegos",202],["Frutas y verduras",208],["Instrumentos musicales",174],["Comida y bebida del mundo",249],["Ciencia, espacio y mitología",253],["Animales raros",218],["Fiestas y celebraciones",201],["Cuerpo humano y salud",252],["Bandas y géneros musicales",233],["Nostalgia 90s y 2000s",224],["Deportistas y equipos",235],["Ropa y moda",223],["Emociones y conceptos",233],["Bebidas y cocteles",193]];
+const lock = '<svg viewBox="0 0 12 14" aria-hidden="true"><path d="M3 6V4a3 3 0 0 1 6 0v2h1a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h1zm1.5 0h3V4a1.5 1.5 0 0 0-3 0v2z"/></svg>';
+document.getElementById("locked-chips").innerHTML = LOCKED.map(([n,c]) => `<span class="chip">${lock}${n} <small>${c}</small></span>`).join("");
+
+/* ---------- turno de demostración ---------- */
+const DECK = [
+  ["Animales","Ajolote"],["Objetos","Molcajete"],["Comida y bebida","Chilaquiles"],["Expresiones mexicanas","Te la rifaste"],
+  ["Nostalgia 90s y 2000s","Tazos"],["Animales","Tlacuache"],["Objetos","Licuadora"],["Comida y bebida","Pozole"],
+  ["Expresiones mexicanas","Cooperacha"],["Nostalgia 90s y 2000s","Discman"],["Fiestas y celebraciones","Mesa de dulces"],
+  ["Comida y bebida","Tlacoyo"],["Canciones","Cielito Lindo"],["Objetos","Sacapuntas"],["Series y TV","Odisea Burbujas"],
+  ["Animales","Xoloitzcuintle"],["Fiestas y celebraciones","Botarga"],["Expresiones mexicanas","Pasarse de lanza"],["Comida y bebida","Concha"]
+];
+const TEAMS = [{name:"Los Ajolotes", c:"var(--rosa)"},{name:"Las Catrinas", c:"var(--jade)"}];
+const $ = id => document.getElementById(id);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let order = [], idx = 0, team = 0, fuseEnd = 0, timer = null, beatTimer = null;
+
+function shuffle(){ order = DECK.map((_,i)=>i).sort(()=>Math.random()-.5); idx = 0; }
+function deal(){
+  if (idx >= order.length) shuffle();
+  const [cat, word] = DECK[order[idx++]];
+  $("card-cat").textContent = cat;
+  const w = $("card-word"); w.textContent = word; w.classList.toggle("long", word.length > 12);
+  const card = $("card"); card.classList.remove("in"); void card.offsetWidth; card.classList.add("in");
+}
+function paintTeam(){
+  $("team").textContent = TEAMS[team].name;
+  $("team").style.setProperty("--team", TEAMS[team].c);
+}
+function startFuse(){
+  fuseEnd = Date.now() + 9000 + Math.random()*9000;
+  clearInterval(timer); timer = setInterval(tick, 100);
+  scheduleBeat();
+}
+function scheduleBeat(){
+  clearTimeout(beatTimer);
+  const left = fuseEnd - Date.now(); if (left <= 0) return;
+  const gap = Math.max(160, Math.min(900, left / 12));
+  beatTimer = setTimeout(() => {
+    const b = $("mini-bomb"); b.classList.remove("beat"); void b.offsetWidth; b.classList.add("beat");
+    scheduleBeat();
+  }, gap);
+}
+function tick(){ if (Date.now() >= fuseEnd) explode(); }
+function explode(){
+  clearInterval(timer); clearTimeout(beatTimer);
+  $("boom-text").textContent = "Le explotó a " + TEAMS[team].name;
+  $("boom").hidden = false;
+  if (!reduce){
+    const f = $("flash"); f.classList.remove("go"); void f.offsetWidth; f.classList.add("go");
+    const s = $("screen"); s.classList.remove("shake"); void s.offsetWidth; s.classList.add("shake");
+  }
+}
+$("btn-ok").addEventListener("click", () => {
+  if (!$("boom").hidden) return;
+  team = 1 - team; paintTeam(); deal();
+  const t = $("toast"); t.classList.remove("go"); void t.offsetWidth; t.classList.add("go");
+});
+$("btn-pass").addEventListener("click", () => { if ($("boom").hidden) deal(); });
+$("btn-again").addEventListener("click", () => { $("boom").hidden = true; team = 0; paintTeam(); deal(); startFuse(); });
+
+shuffle(); idx = 1; paintTeam();
+/* La mecha arranca cuando el teléfono se ve en pantalla, para que nadie se pierda el ¡BOOM! */
+const io = "IntersectionObserver" in window ? new IntersectionObserver(es => {
+  if (es.some(e => e.isIntersecting)) { startFuse(); io.disconnect(); }
+}, {threshold:.5}) : null;
+if (io) io.observe($("screen")); else startFuse();
+</script>
