@@ -324,20 +324,13 @@ footer{border-top:1.5px solid var(--line);padding-block:28px calc(28px + env(saf
     </div>
     <div>
       <div class="chip-group">
-        <div class="chip-head"><span class="label">Gratis desde el primer día</span><span class="count">8 categorías · 2,047 palabras</span></div>
+        <div class="chip-head"><span class="label">Gratis desde el primer día</span><span class="count">1 categoría · 195 palabras</span></div>
         <div class="chips">
-          <span class="chip on">Objetos <small>308</small></span>
-          <span class="chip on">Películas <small>322</small></span>
-          <span class="chip on">Personajes <small>304</small></span>
-          <span class="chip on">Comida y bebida <small>246</small></span>
           <span class="chip on">Expresiones mexicanas <small>195</small></span>
-          <span class="chip on">Acciones <small>218</small></span>
-          <span class="chip on">Animales <small>207</small></span>
-          <span class="chip on">Profesiones <small>247</small></span>
         </div>
       </div>
       <div class="chip-group">
-        <div class="chip-head"><span class="label">Con Desbloquear todo</span><span class="count">26 categorías más</span></div>
+        <div class="chip-head"><span class="label">Con Desbloquear todo</span><span class="count">33 categorías más</span></div>
         <div class="chips" id="locked-chips"></div>
       </div>
     </div>
@@ -357,7 +350,7 @@ footer{border-top:1.5px solid var(--line);padding-block:28px calc(28px + env(saf
         <h3>Gratis</h3>
         <p class="amount">MX$0</p>
         <ul>
-          <li>8 categorías de uso diario, más de 2,000 palabras</li>
+          <li>Expresiones mexicanas: 195 palabras para probar el juego</li>
           <li>Las 3 dificultades</li>
           <li>Partidas ilimitadas, sin anuncios</li>
         </ul>
@@ -447,7 +440,7 @@ const APP_STORE_URL = "";
   });
 })();
 
-const LOCKED = [["Series y TV",294],["Canciones",280],["Famosos",327],["Lugares",405],["Tradiciones",158],["Deportes y juegos",297],["Marcas y apps",306],["Refranes y frases",145],["Naturaleza y ciencia",216],["Cultura general",222],["Cultura pop e internet",188],["Historia",235],["Videojuegos",202],["Frutas y verduras",208],["Instrumentos musicales",174],["Comida y bebida del mundo",249],["Ciencia, espacio y mitología",253],["Animales raros",218],["Fiestas y celebraciones",201],["Cuerpo humano y salud",252],["Bandas y géneros musicales",233],["Nostalgia 90s y 2000s",224],["Deportistas y equipos",235],["Ropa y moda",223],["Emociones y conceptos",233],["Bebidas y cocteles",193]];
+const LOCKED = [["Objetos",308],["Películas",322],["Personajes",304],["Comida y bebida",246],["Acciones",218],["Animales",207],["Profesiones",247],["Series y TV",294],["Canciones",280],["Famosos",327],["Lugares",405],["Tradiciones",158],["Deportes y juegos",297],["Marcas y apps",306],["Refranes y frases",145],["Naturaleza y ciencia",216],["Cultura general",222],["Cultura pop e internet",188],["Historia",235],["Videojuegos",202],["Frutas y verduras",208],["Instrumentos musicales",174],["Comida y bebida del mundo",249],["Ciencia, espacio y mitología",253],["Animales raros",218],["Fiestas y celebraciones",201],["Cuerpo humano y salud",252],["Bandas y géneros musicales",233],["Nostalgia 90s y 2000s",224],["Deportistas y equipos",235],["Ropa y moda",223],["Emociones y conceptos",233],["Bebidas y cocteles",193]];
 const lock = '<svg viewBox="0 0 12 14" aria-hidden="true"><path d="M3 6V4a3 3 0 0 1 6 0v2h1a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h1zm1.5 0h3V4a1.5 1.5 0 0 0-3 0v2z"/></svg>';
 document.getElementById("locked-chips").innerHTML = LOCKED.map(([n,c]) => `<span class="chip">${lock}${n} <small>${c}</small></span>`).join("");
 
